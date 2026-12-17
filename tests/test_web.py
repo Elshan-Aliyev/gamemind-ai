@@ -1,6 +1,7 @@
 """Offline tests for the Tavily web search tool (requests is mocked)."""
 import types
 
+import pytest
 import requests
 
 import tools
@@ -44,3 +45,14 @@ def test_missing_key_returns_empty_without_calling(monkeypatch):
 
     monkeypatch.setattr(tools.requests, "post", must_not_call)
     assert tools.search_web("anything") == []
+
+
+def test_search_web_can_pass_errors_to_the_caller(monkeypatch):
+    monkeypatch.setenv("TAVILY_API_KEY", "test-key")
+
+    def slow(*args, **kwargs):
+        raise requests.Timeout("too slow")
+
+    monkeypatch.setattr(tools.requests, "post", slow)
+    with pytest.raises(requests.Timeout):
+        tools.search_web("anything", raise_errors=True)

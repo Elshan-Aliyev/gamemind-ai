@@ -142,8 +142,11 @@ def kb_confidence(results: list[dict]) -> str:
     return "high" if distances and min(distances) <= config.KB_LOW_CONFIDENCE_DISTANCE else "low"
 
 
-def search_web(query: str, max_results: int = 3) -> list[dict]:
-    """Tavily web search: [{"name", "url", "text", "origin": "web"}]; [] on any error or without a key."""
+def search_web(query: str, max_results: int = 3, *, raise_errors: bool = False) -> list[dict]:
+    """Tavily web search: [{"name", "url", "text", "origin": "web"}]; [] without a key.
+
+    On a network or response error: [] by default, or the exception itself with raise_errors=True
+    (the Research agent uses that to record the failure in the trace)."""
     key = os.environ.get("TAVILY_API_KEY", "").strip()
     if not key or not isinstance(query, str) or not query.strip():
         return []
@@ -157,5 +160,7 @@ def search_web(query: str, max_results: int = 3) -> list[dict]:
                  "text": row["content"].strip()[:WEB_TEXT_LIMIT], "origin": "web"}
                 for row in rows if row.get("url") and (row.get("content") or "").strip()]
     except (requests.RequestException, ValueError, KeyError, TypeError, AttributeError) as error:
+        if raise_errors:
+            raise
         print(f"[tools] web search failed: {type(error).__name__}")
         return []

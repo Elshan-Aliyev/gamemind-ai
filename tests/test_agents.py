@@ -1,5 +1,6 @@
 """Offline tests for the Planner, Research and Summary agents (scripted fake models, no network)."""
 import pytest
+import requests
 from langchain_core.messages import AIMessage
 
 import config
@@ -182,3 +183,17 @@ def test_summary_errors_propagate():
 def test_summary_normalises_non_breaking_hyphens_and_spaces():
     model = ScriptedModel([AIMessage("Released on 2020‑09‑17 [S1].")])
     assert summary.write_answer("When?", [HADES], llm=model) == "Released on 2020-09-17 [S1]."
+
+
+def test_web_search_failure_is_told_to_the_model_and_recorded_in_the_trace():
+    def broken(query):
+        raise requests.Timeout("tavily down")
+
+    model = ScriptedModel([AIMessage("", tool_calls=[call("search_web", "Silksong news", "1")]),
+                           AIMessage("Nothing new.")])
+    recorder = llm.TraceRecorder()
+    out = research.run_research({**PLAN, "needs_web": True}, llm=model, recorder=recorder,
+                                kb_search=kb, web_search=broken)
+    assert "web search failed" in model.calls[1][-1].content
+    assert "web search failed: Timeout" in recorder.events[0]["note"]
+    assert out["used_web"] is False
