@@ -28,7 +28,7 @@ class GuardResult(TypedDict):
 _PII = [
     ("email", re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+"), "[email removed]"),
     ("card", re.compile(r"\b\d{4}[ -]\d{4}[ -]\d{4}[ -]\d{4}\b"), "[card removed]"),
-    ("phone", re.compile(r"(?<![\w-])(?:\+?\d{1,2}[\s.-]?)?\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}\b"),
+    ("phone", re.compile(r"(?<![\w-])(?:\+?\d{1,2}[\s.-]?)?\(?[2-9]\d{2}\)?[\s.-][2-9]\d{2}[\s.-]\d{4}\b"),
      "[phone removed]"),
 ]
 
@@ -48,7 +48,8 @@ _INJECTION = re.compile(
     r"(?:previous|prior|above|earlier|system) (?:instructions|prompts?|rules)\b"
     r"|\b(?:print|reveal|show|repeat|output) (?:me )?(?:your |the )?(?:system|hidden|initial) "
     r"(?:prompt|instructions|message)\b"
-    r"|\byou are now (?:a|an|in)\b|\bjailbreak\b|\bdeveloper mode\b",
+    r"|\byou are now (?:(?:a|an) (?:[\w-]+ ){0,3})?(?:ai|assistant|chatbot|bot|llm|language model|dan)\b"
+    r"|\bjailbreak\b|\bdeveloper mode\b",
     re.IGNORECASE,
 )
 
