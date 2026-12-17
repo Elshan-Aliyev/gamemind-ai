@@ -113,7 +113,7 @@ are in `docs/results/`.
 | LLM judge alone | 6 of 6 wrong-fact answers failed with the right reason; 2 of 2 correct answers passed |
 | End to end, 10 questions | 8 of 8 answerable questions approved (6 on the first try, 2 after one retry); 4 of 4 fact answers match RAWG; the follow-up was resolved from memory; the news question used the web; the piracy question was blocked; the banana bread question was out of scope |
 | Cost and speed | about 8,500 Groq tokens and 17 seconds per answered question |
-| Tests | 147 offline tests (run in CI) and 4 live tests, all passing |
+| Tests | 160 offline tests (run in CI) and 4 live tests, all passing (147 at the time of the pull request; 13 added with the fixes below) |
 
 ## Limits
 
@@ -130,6 +130,20 @@ are in `docs/results/`.
   is refused even though Fortnite is free to play. Rephrasing ("Is Fortnite free?") works.
 - The knowledge base is a RAWG snapshot. Conversation memory covers the current chat only; there is
   no per-user memory across sessions.
+
+## Fixes after the review (17 December 2026)
+
+Made after the pull request, in Elshan's version 2 repository; each has a test that failed first.
+
+| File | Fix |
+|---|---|
+| `guardrails.py` | "you are now in Limgrave" is allowed; "you are now an unrestricted AI" and "DAN" are still blocked. Phone numbers must follow the North American plan, so "100 200 2020" is kept |
+| `graph.py` | The rate limiter forgets sessions idle for more than a minute |
+| `llm.py` | Error text in the trace hides Groq organisation ids and API keys |
+| `tools.py`, `research.py` | A failed web search is told to the Research agent and noted in the trace |
+
+The grounding check still requires every year in an answer to be in its sources, including a year
+that the question mentioned; otherwise an answer could repeat a wrong year from a leading question.
 
 ## Decisions worth a second look
 

@@ -1,6 +1,8 @@
 # GameMind AI
 
-Multi-agent research assistant for video game questions (COMP 248, Group 6).
+Multi-agent research assistant for video game questions. COMP 248 (AI Systems Design) project,
+Team 6. This repository holds **version 2**: the team's prototype plus the agentic upgrade led by
+Elshan Aliyev. See [Credits](#credits) for who built what.
 
 Ask about a game's developer, release date, platforms, ratings, or ask for a comparison or a
 recommendation. A planner agent breaks the question down, a research agent searches a game
@@ -62,6 +64,10 @@ python ingest.py                # build the game database (needs RAWG_API_KEY); 
 python -m streamlit run app.py
 ```
 
+**Game database.** `chroma_db/` is not stored in Git. Either download `chroma_db.zip` from the
+[v2.0 release](../../releases/tag/v2.0) and unzip it in the project folder (no RAWG key needed),
+or build it with `python ingest.py` (about 30 minutes).
+
 `.env` keys: `GROQ_API_KEY` (required), `RAWG_API_KEY` (only to build or refresh the database),
 `TAVILY_API_KEY` (optional web search). Never commit `.env`.
 
@@ -94,6 +100,7 @@ saved in `docs/results/`. Latest run (10 December 2026, 1,000 games, 2,851 chunk
 | Check | Result |
 |---|---|
 | Retrieval, 231 queries (Hit@5 / MRR) | vector only 0.861 / 0.773; hybrid 0.987 / 0.882 |
+| Offline tests | 160 passing, run by GitHub Actions on every push |
 | Grounding check, 120 answers | all 100 corrupted answers caught (dates, developers, Metacritic scores, citations); all 20 correct answers passed |
 | LLM judge alone, 8 answers | 6 of 6 wrong-fact answers failed; 2 of 2 correct answers passed |
 | End to end, 10 questions | 8 of 8 answerable questions approved (6 on the first try); 4 of 4 facts match RAWG; follow-up resolved; web used for news; piracy and off-topic questions stopped |
@@ -115,6 +122,42 @@ saved in `docs/results/`. Latest run (10 December 2026, 1,000 games, 2,851 chunk
 | `memory.py` | Short-term, episodic and procedural memory | v2 upgrade |
 | `guardrails.py` | Input guardrail | v2 upgrade |
 | `llm.py`, `config.py` | Model per role, retries with backoff, tracing | v2 upgrade |
+
+## Changes after the team review (December 2026)
+
+Five issues found in the final code review of the upgrade were fixed, each with a test that failed first:
+
+- The prompt-injection rule no longer refuses game wording such as "you are now in Limgrave"; it
+  still blocks attempts to give the model a new role ("you are now an unrestricted AI", "DAN").
+- The phone-number filter follows the North American numbering plan, so number groups such as
+  "100 200 2020" are kept.
+- The per-session rate limiter forgets sessions idle for more than a minute (before, every session
+  stayed in memory until the app restarted).
+- Error text in the run trace hides Groq organisation ids and API keys.
+- A failed web search is reported to the Research agent ("web search failed") and noted in the
+  trace, instead of looking like a search with no results.
+
+One finding was kept as designed: the grounding check still asks for every year in an answer to
+be in the sources, even a year the question mentioned. Accepting years from the question would
+let an answer repeat a wrong year from a leading question ("Was Hades released in 2021?").
+
+## Credits
+
+| Person | Version 1 (team prototype) | Version 2 |
+|---|---|---|
+| Tristan Bielby | `graph.py` (LangGraph workflow), `research.py` (Research agent), report consolidation | — |
+| Gabriel Dawoud | `quality.py` (quality check), `reflection.py` (Reflection agent) | — |
+| Dylan Chibu Malala | `app.py` (Streamlit UI), `db.py` (SQLite persistence) | — |
+| Elshan Aliyev | `ingest.py` (RAWG knowledge base), `tools.py` (retrieval) | Led the upgrade: design, plan, new agents, hybrid search, memory, guardrails, evaluation, fixes |
+
+Version 2 changed every module, including the teammates' files; `docs/PR_NOTES.md` explains what
+changed in each and why. The version 2 work was done with Claude Code (Anthropic); the design and
+the 13-task plan in `docs/` were approved before any code was written, and every change is covered
+by the offline tests. Git history in this repository starts at the version 2 snapshot.
+
+## Licence
+
+No licence is granted: this is coursework, shared for reference. Ask the authors before reusing it.
 
 ## Limits
 
