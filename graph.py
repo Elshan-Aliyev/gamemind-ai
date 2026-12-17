@@ -209,7 +209,10 @@ graph = builder.compile()
 def _rate_limited(session_id: str | None) -> bool:
     if not session_id:
         return False
-    now, window = time.monotonic(), _requests[session_id]
+    now = time.monotonic()
+    for idle in [sid for sid, times in _requests.items() if not times or now - times[-1] > 60]:
+        del _requests[idle]  # idle sessions are forgotten, so the store does not grow for ever
+    window = _requests[session_id]
     while window and now - window[0] > 60:
         window.popleft()
     if len(window) >= settings.RATE_LIMIT_PER_MINUTE:

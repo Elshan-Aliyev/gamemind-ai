@@ -176,3 +176,15 @@ def test_rate_limit_per_session(agents, monkeypatch):
     limited = graph.run_question("Who developed Hades?", session_id="a")
     assert (limited["status"], limited["answer"], limited["run_id"]) == ("blocked", graph.RATE_LIMITED, None)
     assert graph.run_question("Who developed Hades?", session_id="b")["status"] == "approved"
+
+
+def test_rate_limit_forgets_idle_sessions(agents, monkeypatch):
+    import collections
+    agents()
+    clock = [1000.0]
+    monkeypatch.setattr(graph, "_requests", collections.defaultdict(collections.deque))
+    monkeypatch.setattr(graph.time, "monotonic", lambda: clock[0])
+    graph.run_question("Who developed Hades?", session_id="old")
+    clock[0] += 61
+    graph.run_question("Who developed Hades?", session_id="new")
+    assert "old" not in graph._requests and "new" in graph._requests
