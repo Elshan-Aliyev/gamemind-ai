@@ -127,7 +127,7 @@ def test_reasoning_effort_comes_from_config(monkeypatch):
 
 def test_error_text_hides_account_ids_and_keys():
     error = RuntimeError("Error code: 429 - Rate limit reached for model `openai/gpt-oss-20b` in organization "
-                         "`org_01jabcdefghijk` service tier `on_demand`. Key: gsk_abcdefghijklmnopqrstuvwx")
+                         "`org_01jabcdefghijk` service tier `on_demand`. Key: gsk_EXAMPLEKEY123")
     text = llm.error_text(error)
-    assert "org_01jabcdefghijk" not in text and "gsk_abcdefghijklmnop" not in text
+    assert "org_01jabcdefghijk" not in text and "gsk_EXAMPLEKEY123" not in text
     assert text.startswith("RuntimeError: Error code: 429")
