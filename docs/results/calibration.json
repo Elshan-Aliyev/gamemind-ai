@@ -1,0 +1,195 @@
+{
+  "kb_confidence": {
+    "inside_kb": {
+      "n": 120,
+      "min": 0.409,
+      "median": 0.669,
+      "max": 1.373
+    },
+    "outside_kb": {
+      "n": 120,
+      "min": 0.622,
+      "median": 1.096,
+      "max": 1.429
+    },
+    "outside_examples": [
+      "Smash Hit",
+      "The Sims FreePlay",
+      "Toki Tori",
+      "Wargame: Airland Battle",
+      "Gitaroo Man",
+      "Fantasian",
+      "Sonic's Ultimate Genesis Collection",
+      "Star Ocean: The Second Story"
+    ],
+    "threshold": 0.915,
+    "balanced_accuracy": 0.842,
+    "inside_kb_marked_high": 0.917,
+    "outside_kb_marked_low": 0.767
+  },
+  "answer_cache": {
+    "same_question": {
+      "n": 8,
+      "min": 0.0,
+      "median": 0.022,
+      "max": 0.238
+    },
+    "different_question": {
+      "n": 15,
+      "min": 0.092,
+      "median": 0.316,
+      "max": 0.724
+    },
+    "different_pairs_stopped_by_number_guard": 5,
+    "closest_different_pair_without_number_difference": [
+      "What platforms is Stardew Valley on?",
+      "What platforms is Stardew Valley not on?"
+    ],
+    "closest_distance": 0.092,
+    "threshold": 0.046,
+    "same_pairs_reused": 5,
+    "same_pairs": 8,
+    "different_pairs_reused": 0,
+    "different_pairs": 15,
+    "pairs": [
+      {
+        "asked_before": "Who developed Hades?",
+        "asked_now": "Who developed Hades",
+        "distance": 0.0,
+        "same": true
+      },
+      {
+        "asked_before": "Who developed Hades?",
+        "asked_now": "who developed hades?",
+        "distance": 0.0,
+        "same": true
+      },
+      {
+        "asked_before": "Who developed Hades?",
+        "asked_now": "Who is the developer of Hades?",
+        "distance": 0.238,
+        "same": true
+      },
+      {
+        "asked_before": "When was Elden Ring released?",
+        "asked_now": "When did Elden Ring come out?",
+        "distance": 0.058,
+        "same": true
+      },
+      {
+        "asked_before": "What platforms is Stardew Valley on?",
+        "asked_now": "Which platforms is Stardew Valley available on?",
+        "distance": 0.069,
+        "same": true
+      },
+      {
+        "asked_before": "Compare Hades and Dead Cells",
+        "asked_now": "Compare Hades with Dead Cells",
+        "distance": 0.018,
+        "same": true
+      },
+      {
+        "asked_before": "What is the Metacritic score of The Witcher 3: Wild Hunt?",
+        "asked_now": "What Metacritic score did The Witcher 3: Wild Hunt get?",
+        "distance": 0.023,
+        "same": true
+      },
+      {
+        "asked_before": "Recommend games like Hollow Knight",
+        "asked_now": "Recommend some games like Hollow Knight",
+        "distance": 0.022,
+        "same": true
+      },
+      {
+        "asked_before": "Who developed Hades?",
+        "asked_now": "Who developed Hades II?",
+        "distance": 0.162,
+        "same": false
+      },
+      {
+        "asked_before": "Who developed Hades?",
+        "asked_now": "Who published Hades?",
+        "distance": 0.364,
+        "same": false
+      },
+      {
+        "asked_before": "Who developed Hades?",
+        "asked_now": "When was Hades released?",
+        "distance": 0.44,
+        "same": false
+      },
+      {
+        "asked_before": "When was Elden Ring released?",
+        "asked_now": "When was Elden Ring Nightreign released?",
+        "distance": 0.279,
+        "same": false
+      },
+      {
+        "asked_before": "When was Dark Souls released?",
+        "asked_now": "When was Dark Souls III released?",
+        "distance": 0.28,
+        "same": false
+      },
+      {
+        "asked_before": "What platforms is Stardew Valley on?",
+        "asked_now": "What genre is Stardew Valley?",
+        "distance": 0.446,
+        "same": false
+      },
+      {
+        "asked_before": "Compare Hades and Dead Cells",
+        "asked_now": "Compare Hades and Hollow Knight",
+        "distance": 0.648,
+        "same": false
+      },
+      {
+        "asked_before": "What is the Metacritic score of The Witcher 3: Wild Hunt?",
+        "asked_now": "What is the Metacritic score of The Witcher 2?",
+        "distance": 0.724,
+        "same": false
+      },
+      {
+        "asked_before": "Recommend games like Hollow Knight",
+        "asked_now": "Recommend games like Celeste",
+        "distance": 0.69,
+        "same": false
+      },
+      {
+        "asked_before": "Who developed Portal?",
+        "asked_now": "Who developed Portal 2?",
+        "distance": 0.316,
+        "same": false
+      },
+      {
+        "asked_before": "When was Elden Ring released?",
+        "asked_now": "When was Elden Ring announced?",
+        "distance": 0.14,
+        "same": false
+      },
+      {
+        "asked_before": "Is Hades multiplayer?",
+        "asked_now": "Is Hades single-player?",
+        "distance": 0.424,
+        "same": false
+      },
+      {
+        "asked_before": "What platforms is Stardew Valley on?",
+        "asked_now": "What platforms is Stardew Valley not on?",
+        "distance": 0.092,
+        "same": false
+      },
+      {
+        "asked_before": "Recommend games like Hollow Knight on Switch",
+        "asked_now": "Recommend games like Hollow Knight on PC",
+        "distance": 0.246,
+        "same": false
+      },
+      {
+        "asked_before": "What is the Metacritic score of NBA 2K20?",
+        "asked_now": "What is the Metacritic score of NBA 2K21?",
+        "distance": 0.173,
+        "same": false
+      }
+    ]
+  }
+}

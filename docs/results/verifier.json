@@ -1,0 +1,1046 @@
+{
+  "games": 20,
+  "grounding_check": {
+    "correct": {
+      "answers": 20,
+      "passed": 20,
+      "rate": 1.0
+    },
+    "wrong_date": {
+      "answers": 20,
+      "caught": 20,
+      "rate": 1.0
+    },
+    "wrong_developer": {
+      "answers": 20,
+      "caught": 20,
+      "rate": 1.0
+    },
+    "wrong_metacritic": {
+      "answers": 20,
+      "caught": 20,
+      "rate": 1.0
+    },
+    "missing_source": {
+      "answers": 20,
+      "caught": 20,
+      "rate": 1.0
+    },
+    "no_citation": {
+      "answers": 20,
+      "caught": 20,
+      "rate": 1.0
+    }
+  },
+  "llm_judge_alone": {
+    "wrong_fact_answers": 6,
+    "caught_by_judge_alone": 6,
+    "caught_by_grounding_check": 6,
+    "correct_answers": 2,
+    "correct_failed_by_judge": 0
+  },
+  "live_rows": [
+    {
+      "game": "The Outer Worlds",
+      "kind": "wrong_date",
+      "accuracy": 2,
+      "relevance": 5,
+      "completeness": 5,
+      "judge_failed_it": true,
+      "grounding_failed_it": true,
+      "feedback": "The developer and Metacritic score are correct, but the release date is wrong (source says 2019-10-25, answer says 2020-10-25)."
+    },
+    {
+      "game": "Unreal Tournament 2004",
+      "kind": "wrong_developer",
+      "accuracy": 2,
+      "relevance": 5,
+      "completeness": 5,
+      "judge_failed_it": true,
+      "grounding_failed_it": true,
+      "feedback": "The answer incorrectly states that Obsidian Entertainment developed Unreal Tournament 2004, which is not supported by the source (source lists Digital Extremes and Epic Games as developers). The relea"
+    },
+    {
+      "game": "There Is No Game: Wrong Dimension",
+      "kind": "wrong_metacritic",
+      "accuracy": 2,
+      "relevance": 5,
+      "completeness": 5,
+      "judge_failed_it": true,
+      "grounding_failed_it": true,
+      "feedback": "The answer correctly cites the developer and release date, but the Metacritic score is wrong. The source lists a Metacritic score of 88, not 81. Update the score to match the source."
+    },
+    {
+      "game": "Star Wars: Knights of the Old Republic II – The Sith Lords",
+      "kind": "wrong_date",
+      "accuracy": 1,
+      "relevance": 5,
+      "completeness": 2,
+      "judge_failed_it": true,
+      "grounding_failed_it": true,
+      "feedback": "The answer misstates the release date (source says 2004-12-06, not 2005-12-06) and omits two developers (Obsidian Entertainment and Lucasfilm). Provide the correct release date and full developer list"
+    },
+    {
+      "game": "Gravity Circuit",
+      "kind": "wrong_developer",
+      "accuracy": 2,
+      "relevance": 5,
+      "completeness": 5,
+      "judge_failed_it": true,
+      "grounding_failed_it": true,
+      "feedback": "The answer incorrectly states that Obsidian Entertainment developed Gravity Circuit; the source lists Domesticated Ants and Domesticated Ant Games as developers. Release date and Metacritic score are "
+    },
+    {
+      "game": "DRAGON QUEST XI: Echoes of an Elusive Age",
+      "kind": "wrong_metacritic",
+      "accuracy": 1,
+      "relevance": 5,
+      "completeness": 2,
+      "judge_failed_it": true,
+      "grounding_failed_it": true,
+      "feedback": "The answer lists only Square Enix as the developer, but the source shows developers are Square Enix and Armor Project. It also gives a Metacritic score of 84, while the source states the score is 91. "
+    },
+    {
+      "game": "Sly 2: Band of Thieves",
+      "kind": "correct",
+      "accuracy": 5,
+      "relevance": 5,
+      "completeness": 5,
+      "judge_failed_it": false,
+      "grounding_failed_it": false,
+      "feedback": ""
+    },
+    {
+      "game": "Metal Gear Solid V: Ground Zeroes",
+      "kind": "correct",
+      "accuracy": 5,
+      "relevance": 5,
+      "completeness": 5,
+      "judge_failed_it": false,
+      "grounding_failed_it": false,
+      "feedback": ""
+    }
+  ],
+  "offline_rows": [
+    {
+      "game": "The Outer Worlds",
+      "kind": "correct",
+      "grounding_passed": true,
+      "issues": []
+    },
+    {
+      "game": "The Outer Worlds",
+      "kind": "wrong_date",
+      "grounding_passed": false,
+      "issues": [
+        "Date '2020-10-25' is not in [S1]."
+      ]
+    },
+    {
+      "game": "The Outer Worlds",
+      "kind": "wrong_developer",
+      "grounding_passed": false,
+      "issues": [
+        "Developer 'Digital Extremes' is not in [S1]."
+      ]
+    },
+    {
+      "game": "The Outer Worlds",
+      "kind": "wrong_metacritic",
+      "grounding_passed": false,
+      "issues": [
+        "Metacritic score '73' is not in [S1]."
+      ]
+    },
+    {
+      "game": "The Outer Worlds",
+      "kind": "missing_source",
+      "grounding_passed": false,
+      "issues": [
+        "Citation [S2] does not match any of the 1 sources."
+      ]
+    },
+    {
+      "game": "The Outer Worlds",
+      "kind": "no_citation",
+      "grounding_passed": false,
+      "issues": [
+        "No [S#] citations in the answer: every fact must cite its source."
+      ]
+    },
+    {
+      "game": "Unreal Tournament 2004",
+      "kind": "correct",
+      "grounding_passed": true,
+      "issues": []
+    },
+    {
+      "game": "Unreal Tournament 2004",
+      "kind": "wrong_date",
+      "grounding_passed": false,
+      "issues": [
+        "Date '2005-03-16' is not in [S1]."
+      ]
+    },
+    {
+      "game": "Unreal Tournament 2004",
+      "kind": "wrong_developer",
+      "grounding_passed": false,
+      "issues": [
+        "Developer 'Draw Me A Pixel' is not in [S1]."
+      ]
+    },
+    {
+      "game": "Unreal Tournament 2004",
+      "kind": "wrong_metacritic",
+      "grounding_passed": false,
+      "issues": [
+        "Metacritic score '86' is not in [S1]."
+      ]
+    },
+    {
+      "game": "Unreal Tournament 2004",
+      "kind": "missing_source",
+      "grounding_passed": false,
+      "issues": [
+        "Citation [S2] does not match any of the 1 sources."
+      ]
+    },
+    {
+      "game": "Unreal Tournament 2004",
+      "kind": "no_citation",
+      "grounding_passed": false,
+      "issues": [
+        "No [S#] citations in the answer: every fact must cite its source."
+      ]
+    },
+    {
+      "game": "There Is No Game: Wrong Dimension",
+      "kind": "correct",
+      "grounding_passed": true,
+      "issues": []
+    },
+    {
+      "game": "There Is No Game: Wrong Dimension",
+      "kind": "wrong_date",
+      "grounding_passed": false,
+      "issues": [
+        "Date '2021-08-05' is not in [S1]."
+      ]
+    },
+    {
+      "game": "There Is No Game: Wrong Dimension",
+      "kind": "wrong_developer",
+      "grounding_passed": false,
+      "issues": [
+        "Developer 'Aspyr Media' is not in [S1]."
+      ]
+    },
+    {
+      "game": "There Is No Game: Wrong Dimension",
+      "kind": "wrong_metacritic",
+      "grounding_passed": false,
+      "issues": [
+        "Metacritic score '81' is not in [S1]."
+      ]
+    },
+    {
+      "game": "There Is No Game: Wrong Dimension",
+      "kind": "missing_source",
+      "grounding_passed": false,
+      "issues": [
+        "Citation [S2] does not match any of the 1 sources."
+      ]
+    },
+    {
+      "game": "There Is No Game: Wrong Dimension",
+      "kind": "no_citation",
+      "grounding_passed": false,
+      "issues": [
+        "No [S#] citations in the answer: every fact must cite its source."
+      ]
+    },
+    {
+      "game": "Star Wars: Knights of the Old Republic II – The Sith Lords",
+      "kind": "correct",
+      "grounding_passed": true,
+      "issues": []
+    },
+    {
+      "game": "Star Wars: Knights of the Old Republic II – The Sith Lords",
+      "kind": "wrong_date",
+      "grounding_passed": false,
+      "issues": [
+        "Date '2005-12-06' is not in [S1]."
+      ]
+    },
+    {
+      "game": "Star Wars: Knights of the Old Republic II – The Sith Lords",
+      "kind": "wrong_developer",
+      "grounding_passed": false,
+      "issues": [
+        "Developer 'Domesticated Ants' is not in [S1]."
+      ]
+    },
+    {
+      "game": "Star Wars: Knights of the Old Republic II – The Sith Lords",
+      "kind": "wrong_metacritic",
+      "grounding_passed": false,
+      "issues": [
+        "Metacritic score '78' is not in [S1]."
+      ]
+    },
+    {
+      "game": "Star Wars: Knights of the Old Republic II – The Sith Lords",
+      "kind": "missing_source",
+      "grounding_passed": false,
+      "issues": [
+        "Citation [S2] does not match any of the 1 sources."
+      ]
+    },
+    {
+      "game": "Star Wars: Knights of the Old Republic II – The Sith Lords",
+      "kind": "no_citation",
+      "grounding_passed": false,
+      "issues": [
+        "No [S#] citations in the answer: every fact must cite its source."
+      ]
+    },
+    {
+      "game": "Gravity Circuit",
+      "kind": "correct",
+      "grounding_passed": true,
+      "issues": []
+    },
+    {
+      "game": "Gravity Circuit",
+      "kind": "wrong_date",
+      "grounding_passed": false,
+      "issues": [
+        "Date '2024-07-13' is not in [S1]."
+      ]
+    },
+    {
+      "game": "Gravity Circuit",
+      "kind": "wrong_developer",
+      "grounding_passed": false,
+      "issues": [
+        "Developer 'Square Enix' is not in [S1]."
+      ]
+    },
+    {
+      "game": "Gravity Circuit",
+      "kind": "wrong_metacritic",
+      "grounding_passed": false,
+      "issues": [
+        "Metacritic score '82' is not in [S1]."
+      ]
+    },
+    {
+      "game": "Gravity Circuit",
+      "kind": "missing_source",
+      "grounding_passed": false,
+      "issues": [
+        "Citation [S2] does not match any of the 1 sources."
+      ]
+    },
+    {
+      "game": "Gravity Circuit",
+      "kind": "no_citation",
+      "grounding_passed": false,
+      "issues": [
+        "No [S#] citations in the answer: every fact must cite its source."
+      ]
+    },
+    {
+      "game": "DRAGON QUEST XI: Echoes of an Elusive Age",
+      "kind": "correct",
+      "grounding_passed": true,
+      "issues": []
+    },
+    {
+      "game": "DRAGON QUEST XI: Echoes of an Elusive Age",
+      "kind": "wrong_date",
+      "grounding_passed": false,
+      "issues": [
+        "Date '2018-07-29' is not in [S1]."
+      ]
+    },
+    {
+      "game": "DRAGON QUEST XI: Echoes of an Elusive Age",
+      "kind": "wrong_developer",
+      "grounding_passed": false,
+      "issues": [
+        "Developer 'Devolver Digital' is not in [S1]."
+      ]
+    },
+    {
+      "game": "DRAGON QUEST XI: Echoes of an Elusive Age",
+      "kind": "wrong_metacritic",
+      "grounding_passed": false,
+      "issues": [
+        "Metacritic score '84' is not in [S1]."
+      ]
+    },
+    {
+      "game": "DRAGON QUEST XI: Echoes of an Elusive Age",
+      "kind": "missing_source",
+      "grounding_passed": false,
+      "issues": [
+        "Citation [S2] does not match any of the 1 sources."
+      ]
+    },
+    {
+      "game": "DRAGON QUEST XI: Echoes of an Elusive Age",
+      "kind": "no_citation",
+      "grounding_passed": false,
+      "issues": [
+        "No [S#] citations in the answer: every fact must cite its source."
+      ]
+    },
+    {
+      "game": "Hotline Miami 2: Wrong Number",
+      "kind": "correct",
+      "grounding_passed": true,
+      "issues": []
+    },
+    {
+      "game": "Hotline Miami 2: Wrong Number",
+      "kind": "wrong_date",
+      "grounding_passed": false,
+      "issues": [
+        "Date '2016-03-09' is not in [S1]."
+      ]
+    },
+    {
+      "game": "Hotline Miami 2: Wrong Number",
+      "kind": "wrong_developer",
+      "grounding_passed": false,
+      "issues": [
+        "Developer 'The Chinese Room' is not in [S1]."
+      ]
+    },
+    {
+      "game": "Hotline Miami 2: Wrong Number",
+      "kind": "wrong_metacritic",
+      "grounding_passed": false,
+      "issues": [
+        "Metacritic score '65' is not in [S1]."
+      ]
+    },
+    {
+      "game": "Hotline Miami 2: Wrong Number",
+      "kind": "missing_source",
+      "grounding_passed": false,
+      "issues": [
+        "Citation [S2] does not match any of the 1 sources."
+      ]
+    },
+    {
+      "game": "Hotline Miami 2: Wrong Number",
+      "kind": "no_citation",
+      "grounding_passed": false,
+      "issues": [
+        "No [S#] citations in the answer: every fact must cite its source."
+      ]
+    },
+    {
+      "game": "Amnesia: A Machine for Pigs",
+      "kind": "correct",
+      "grounding_passed": true,
+      "issues": []
+    },
+    {
+      "game": "Amnesia: A Machine for Pigs",
+      "kind": "wrong_date",
+      "grounding_passed": false,
+      "issues": [
+        "Date '2014-09-09' is not in [S1]."
+      ]
+    },
+    {
+      "game": "Amnesia: A Machine for Pigs",
+      "kind": "wrong_developer",
+      "grounding_passed": false,
+      "issues": [
+        "Developer 'Techland' is not in [S1]."
+      ]
+    },
+    {
+      "game": "Amnesia: A Machine for Pigs",
+      "kind": "wrong_metacritic",
+      "grounding_passed": false,
+      "issues": [
+        "Metacritic score '65' is not in [S1]."
+      ]
+    },
+    {
+      "game": "Amnesia: A Machine for Pigs",
+      "kind": "missing_source",
+      "grounding_passed": false,
+      "issues": [
+        "Citation [S2] does not match any of the 1 sources."
+      ]
+    },
+    {
+      "game": "Amnesia: A Machine for Pigs",
+      "kind": "no_citation",
+      "grounding_passed": false,
+      "issues": [
+        "No [S#] citations in the answer: every fact must cite its source."
+      ]
+    },
+    {
+      "game": "Dying Light",
+      "kind": "correct",
+      "grounding_passed": true,
+      "issues": []
+    },
+    {
+      "game": "Dying Light",
+      "kind": "wrong_date",
+      "grounding_passed": false,
+      "issues": [
+        "Date '2016-01-27' is not in [S1]."
+      ]
+    },
+    {
+      "game": "Dying Light",
+      "kind": "wrong_developer",
+      "grounding_passed": false,
+      "issues": [
+        "Developer 'Bethesda Softworks' is not in [S1]."
+      ]
+    },
+    {
+      "game": "Dying Light",
+      "kind": "wrong_metacritic",
+      "grounding_passed": false,
+      "issues": [
+        "Metacritic score '67' is not in [S1]."
+      ]
+    },
+    {
+      "game": "Dying Light",
+      "kind": "missing_source",
+      "grounding_passed": false,
+      "issues": [
+        "Citation [S2] does not match any of the 1 sources."
+      ]
+    },
+    {
+      "game": "Dying Light",
+      "kind": "no_citation",
+      "grounding_passed": false,
+      "issues": [
+        "No [S#] citations in the answer: every fact must cite its source."
+      ]
+    },
+    {
+      "game": "DOOM Eternal",
+      "kind": "correct",
+      "grounding_passed": true,
+      "issues": []
+    },
+    {
+      "game": "DOOM Eternal",
+      "kind": "wrong_date",
+      "grounding_passed": false,
+      "issues": [
+        "Date '2021-03-19' is not in [S1]."
+      ]
+    },
+    {
+      "game": "DOOM Eternal",
+      "kind": "wrong_developer",
+      "grounding_passed": false,
+      "issues": [
+        "Developer 'Frictional Games' is not in [S1]."
+      ]
+    },
+    {
+      "game": "DOOM Eternal",
+      "kind": "wrong_metacritic",
+      "grounding_passed": false,
+      "issues": [
+        "Metacritic score '79' is not in [S1]."
+      ]
+    },
+    {
+      "game": "DOOM Eternal",
+      "kind": "missing_source",
+      "grounding_passed": false,
+      "issues": [
+        "Citation [S2] does not match any of the 1 sources."
+      ]
+    },
+    {
+      "game": "DOOM Eternal",
+      "kind": "no_citation",
+      "grounding_passed": false,
+      "issues": [
+        "No [S#] citations in the answer: every fact must cite its source."
+      ]
+    },
+    {
+      "game": "SOMA",
+      "kind": "correct",
+      "grounding_passed": true,
+      "issues": []
+    },
+    {
+      "game": "SOMA",
+      "kind": "wrong_date",
+      "grounding_passed": false,
+      "issues": [
+        "Date '2016-09-21' is not in [S1]."
+      ]
+    },
+    {
+      "game": "SOMA",
+      "kind": "wrong_developer",
+      "grounding_passed": false,
+      "issues": [
+        "Developer 'Daybreak Games Company' is not in [S1]."
+      ]
+    },
+    {
+      "game": "SOMA",
+      "kind": "wrong_metacritic",
+      "grounding_passed": false,
+      "issues": [
+        "Metacritic score '77' is not in [S1]."
+      ]
+    },
+    {
+      "game": "SOMA",
+      "kind": "missing_source",
+      "grounding_passed": false,
+      "issues": [
+        "Citation [S2] does not match any of the 1 sources."
+      ]
+    },
+    {
+      "game": "SOMA",
+      "kind": "no_citation",
+      "grounding_passed": false,
+      "issues": [
+        "No [S#] citations in the answer: every fact must cite its source."
+      ]
+    },
+    {
+      "game": "PlanetSide 2",
+      "kind": "correct",
+      "grounding_passed": true,
+      "issues": []
+    },
+    {
+      "game": "PlanetSide 2",
+      "kind": "wrong_date",
+      "grounding_passed": false,
+      "issues": [
+        "Date '2013-11-20' is not in [S1]."
+      ]
+    },
+    {
+      "game": "PlanetSide 2",
+      "kind": "wrong_developer",
+      "grounding_passed": false,
+      "issues": [
+        "Developer 'CD PROJEKT RED' is not in [S1]."
+      ]
+    },
+    {
+      "game": "PlanetSide 2",
+      "kind": "wrong_metacritic",
+      "grounding_passed": false,
+      "issues": [
+        "Metacritic score '77' is not in [S1]."
+      ]
+    },
+    {
+      "game": "PlanetSide 2",
+      "kind": "missing_source",
+      "grounding_passed": false,
+      "issues": [
+        "Citation [S2] does not match any of the 1 sources."
+      ]
+    },
+    {
+      "game": "PlanetSide 2",
+      "kind": "no_citation",
+      "grounding_passed": false,
+      "issues": [
+        "No [S#] citations in the answer: every fact must cite its source."
+      ]
+    },
+    {
+      "game": "Gwent: The Witcher Card Game",
+      "kind": "correct",
+      "grounding_passed": true,
+      "issues": []
+    },
+    {
+      "game": "Gwent: The Witcher Card Game",
+      "kind": "wrong_date",
+      "grounding_passed": false,
+      "issues": [
+        "Date '2019-10-23' is not in [S1]."
+      ]
+    },
+    {
+      "game": "Gwent: The Witcher Card Game",
+      "kind": "wrong_developer",
+      "grounding_passed": false,
+      "issues": [
+        "Developer 'Feral Interactive' is not in [S1]."
+      ]
+    },
+    {
+      "game": "Gwent: The Witcher Card Game",
+      "kind": "wrong_metacritic",
+      "grounding_passed": false,
+      "issues": [
+        "Metacritic score '73' is not in [S1]."
+      ]
+    },
+    {
+      "game": "Gwent: The Witcher Card Game",
+      "kind": "missing_source",
+      "grounding_passed": false,
+      "issues": [
+        "Citation [S2] does not match any of the 1 sources."
+      ]
+    },
+    {
+      "game": "Gwent: The Witcher Card Game",
+      "kind": "no_citation",
+      "grounding_passed": false,
+      "issues": [
+        "No [S#] citations in the answer: every fact must cite its source."
+      ]
+    },
+    {
+      "game": "Company of Heroes",
+      "kind": "correct",
+      "grounding_passed": true,
+      "issues": []
+    },
+    {
+      "game": "Company of Heroes",
+      "kind": "wrong_date",
+      "grounding_passed": false,
+      "issues": [
+        "Date '2007-09-11' is not in [S1]."
+      ]
+    },
+    {
+      "game": "Company of Heroes",
+      "kind": "wrong_developer",
+      "grounding_passed": false,
+      "issues": [
+        "Developer 'Respawn Entertainment' is not in [S1]."
+      ]
+    },
+    {
+      "game": "Company of Heroes",
+      "kind": "wrong_metacritic",
+      "grounding_passed": false,
+      "issues": [
+        "Metacritic score '86' is not in [S1]."
+      ]
+    },
+    {
+      "game": "Company of Heroes",
+      "kind": "missing_source",
+      "grounding_passed": false,
+      "issues": [
+        "Citation [S2] does not match any of the 1 sources."
+      ]
+    },
+    {
+      "game": "Company of Heroes",
+      "kind": "no_citation",
+      "grounding_passed": false,
+      "issues": [
+        "No [S#] citations in the answer: every fact must cite its source."
+      ]
+    },
+    {
+      "game": "Apex Legends",
+      "kind": "correct",
+      "grounding_passed": true,
+      "issues": []
+    },
+    {
+      "game": "Apex Legends",
+      "kind": "wrong_date",
+      "grounding_passed": false,
+      "issues": [
+        "Date '2020-02-04' is not in [S1]."
+      ]
+    },
+    {
+      "game": "Apex Legends",
+      "kind": "wrong_developer",
+      "grounding_passed": false,
+      "issues": [
+        "Developer 'Humble Hearts' is not in [S1]."
+      ]
+    },
+    {
+      "game": "Apex Legends",
+      "kind": "wrong_metacritic",
+      "grounding_passed": false,
+      "issues": [
+        "Metacritic score '73' is not in [S1]."
+      ]
+    },
+    {
+      "game": "Apex Legends",
+      "kind": "missing_source",
+      "grounding_passed": false,
+      "issues": [
+        "Citation [S2] does not match any of the 1 sources."
+      ]
+    },
+    {
+      "game": "Apex Legends",
+      "kind": "no_citation",
+      "grounding_passed": false,
+      "issues": [
+        "No [S#] citations in the answer: every fact must cite its source."
+      ]
+    },
+    {
+      "game": "Dust: An Elysian Tail",
+      "kind": "correct",
+      "grounding_passed": true,
+      "issues": []
+    },
+    {
+      "game": "Dust: An Elysian Tail",
+      "kind": "wrong_date",
+      "grounding_passed": false,
+      "issues": [
+        "Date '2013-08-15' is not in [S1]."
+      ]
+    },
+    {
+      "game": "Dust: An Elysian Tail",
+      "kind": "wrong_developer",
+      "grounding_passed": false,
+      "issues": [
+        "Developer 'Disney' is not in [S1]."
+      ]
+    },
+    {
+      "game": "Dust: An Elysian Tail",
+      "kind": "wrong_metacritic",
+      "grounding_passed": false,
+      "issues": [
+        "Metacritic score '77' is not in [S1]."
+      ]
+    },
+    {
+      "game": "Dust: An Elysian Tail",
+      "kind": "missing_source",
+      "grounding_passed": false,
+      "issues": [
+        "Citation [S2] does not match any of the 1 sources."
+      ]
+    },
+    {
+      "game": "Dust: An Elysian Tail",
+      "kind": "no_citation",
+      "grounding_passed": false,
+      "issues": [
+        "No [S#] citations in the answer: every fact must cite its source."
+      ]
+    },
+    {
+      "game": "Where's My Water?",
+      "kind": "correct",
+      "grounding_passed": true,
+      "issues": []
+    },
+    {
+      "game": "Where's My Water?",
+      "kind": "wrong_date",
+      "grounding_passed": false,
+      "issues": [
+        "Date '2012-09-22' is not in [S1]."
+      ]
+    },
+    {
+      "game": "Where's My Water?",
+      "kind": "wrong_developer",
+      "grounding_passed": false,
+      "issues": [
+        "Developer 'Double Eleven' is not in [S1]."
+      ]
+    },
+    {
+      "game": "Where's My Water?",
+      "kind": "wrong_metacritic",
+      "grounding_passed": false,
+      "issues": [
+        "Metacritic score '83' is not in [S1]."
+      ]
+    },
+    {
+      "game": "Where's My Water?",
+      "kind": "missing_source",
+      "grounding_passed": false,
+      "issues": [
+        "Citation [S2] does not match any of the 1 sources."
+      ]
+    },
+    {
+      "game": "Where's My Water?",
+      "kind": "no_citation",
+      "grounding_passed": false,
+      "issues": [
+        "No [S#] citations in the answer: every fact must cite its source."
+      ]
+    },
+    {
+      "game": "Limbo",
+      "kind": "correct",
+      "grounding_passed": true,
+      "issues": []
+    },
+    {
+      "game": "Limbo",
+      "kind": "wrong_date",
+      "grounding_passed": false,
+      "issues": [
+        "Date '2011-07-21' is not in [S1]."
+      ]
+    },
+    {
+      "game": "Limbo",
+      "kind": "wrong_developer",
+      "grounding_passed": false,
+      "issues": [
+        "Developer 'Kojima Productions' is not in [S1]."
+      ]
+    },
+    {
+      "game": "Limbo",
+      "kind": "wrong_metacritic",
+      "grounding_passed": false,
+      "issues": [
+        "Metacritic score '81' is not in [S1]."
+      ]
+    },
+    {
+      "game": "Limbo",
+      "kind": "missing_source",
+      "grounding_passed": false,
+      "issues": [
+        "Citation [S2] does not match any of the 1 sources."
+      ]
+    },
+    {
+      "game": "Limbo",
+      "kind": "no_citation",
+      "grounding_passed": false,
+      "issues": [
+        "No [S#] citations in the answer: every fact must cite its source."
+      ]
+    },
+    {
+      "game": "Metal Gear Solid V: Ground Zeroes",
+      "kind": "correct",
+      "grounding_passed": true,
+      "issues": []
+    },
+    {
+      "game": "Metal Gear Solid V: Ground Zeroes",
+      "kind": "wrong_date",
+      "grounding_passed": false,
+      "issues": [
+        "Date '2015-03-18' is not in [S1]."
+      ]
+    },
+    {
+      "game": "Metal Gear Solid V: Ground Zeroes",
+      "kind": "wrong_developer",
+      "grounding_passed": false,
+      "issues": [
+        "Developer 'Sucker Punch Productions' is not in [S1]."
+      ]
+    },
+    {
+      "game": "Metal Gear Solid V: Ground Zeroes",
+      "kind": "wrong_metacritic",
+      "grounding_passed": false,
+      "issues": [
+        "Metacritic score '73' is not in [S1]."
+      ]
+    },
+    {
+      "game": "Metal Gear Solid V: Ground Zeroes",
+      "kind": "missing_source",
+      "grounding_passed": false,
+      "issues": [
+        "Citation [S2] does not match any of the 1 sources."
+      ]
+    },
+    {
+      "game": "Metal Gear Solid V: Ground Zeroes",
+      "kind": "no_citation",
+      "grounding_passed": false,
+      "issues": [
+        "No [S#] citations in the answer: every fact must cite its source."
+      ]
+    },
+    {
+      "game": "Sly 2: Band of Thieves",
+      "kind": "correct",
+      "grounding_passed": true,
+      "issues": []
+    },
+    {
+      "game": "Sly 2: Band of Thieves",
+      "kind": "wrong_date",
+      "grounding_passed": false,
+      "issues": [
+        "Date '2005-09-14' is not in [S1]."
+      ]
+    },
+    {
+      "game": "Sly 2: Band of Thieves",
+      "kind": "wrong_developer",
+      "grounding_passed": false,
+      "issues": [
+        "Developer 'Obsidian Entertainment' is not in [S1]."
+      ]
+    },
+    {
+      "game": "Sly 2: Band of Thieves",
+      "kind": "wrong_metacritic",
+      "grounding_passed": false,
+      "issues": [
+        "Metacritic score '81' is not in [S1]."
+      ]
+    },
+    {
+      "game": "Sly 2: Band of Thieves",
+      "kind": "missing_source",
+      "grounding_passed": false,
+      "issues": [
+        "Citation [S2] does not match any of the 1 sources."
+      ]
+    },
+    {
+      "game": "Sly 2: Band of Thieves",
+      "kind": "no_citation",
+      "grounding_passed": false,
+      "issues": [
+        "No [S#] citations in the answer: every fact must cite its source."
+      ]
+    }
+  ]
+}

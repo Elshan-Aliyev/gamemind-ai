@@ -1,0 +1,37 @@
+digraph "wf_verifier" {
+  graph [rankdir=TB, fontname="Segoe UI", fontsize=15, labelloc=t, labeljust=l, pad=0.25,
+         nodesep=0.35, ranksep=0.32, dpi=200, bgcolor=white, forcelabels=true,
+         label=<<b>Verifier workflow (quality.py + decide step in graph.py)</b>>];
+  node [fontname="Segoe UI", fontsize=11.5, penwidth=1.4, margin="0.16,0.07"];
+  edge [fontname="Segoe UI", arrowsize=0.7, penwidth=1.2];
+  start [shape=circle, style=filled, fillcolor="#1F2933", color="#1F2933", label="", width=0.2];
+  inp [shape=box, style="rounded,filled", fillcolor="#EEF2F6", color="#616E7C", label=<<b>Receive question, answer, sources</b>>];
+  ground [shape=box, style="rounded,filled", fillcolor="#EEF2F6", color="#616E7C", label=<<b>Grounding check (code, no LLM)</b><br/><font point-size="10" color="#3E4C59">every [S#] points to a real source;</font><br/><font point-size="10" color="#3E4C59">dates, years, Metacritic scores and developers</font><br/><font point-size="10" color="#3E4C59">in the answer appear in the cited sources</font>>];
+  g_ok [shape=diamond, style=filled, fillcolor="#FFFFFF", color="#323F4B", label=<<font point-size="10">Grounding<br/>passed?</font>>, margin="0.02,0.02"];
+  abst [shape=diamond, style=filled, fillcolor="#FFFFFF", color="#323F4B", label=<<font point-size="10">No sources and<br/>the answer<br/>abstains?</font>>, margin="0.02,0.02"];
+  judge [shape=box, style="rounded,filled", fillcolor="#E6F0FB", color="#2F6DB5", label=<<b>LLM judge</b><br/><font color="#2F6DB5" point-size="10"><b>gpt-oss-120b</b></font><br/><font point-size="10" color="#3E4C59">accuracy, relevance, completeness (1-5)</font><br/><font point-size="10" color="#3E4C59">+ feedback, strict JSON</font>>];
+  answered [shape=diamond, style=filled, fillcolor="#FFFFFF", color="#323F4B", label=<<font point-size="10">Judge<br/>answered?</font>>, margin="0.02,0.02"];
+  pass [shape=diamond, style=filled, fillcolor="#FFFFFF", color="#323F4B", label=<<font point-size="10">All three<br/>scores &gt;= 4?</font>>, margin="0.02,0.02"];
+  approved [shape=box, style="rounded,filled", fillcolor="#E8F5EC", color="#3B8255", label=<<b>Approved</b><br/><font point-size="10" color="#3E4C59">answer shown; remembered in the cache</font>>];
+  target [shape=box, style="rounded,filled", fillcolor="#EEF2F6", color="#616E7C", label=<<b>Choose the retry</b><br/><font point-size="10" color="#3E4C59">relevance or completeness &lt; 4: plan again</font><br/><font point-size="10" color="#3E4C59">accuracy &lt; 4 only: rewrite</font>>];
+  rewrite [shape=box, style="rounded,filled", fillcolor="#EEF2F6", color="#616E7C", label=<<b>Retry: rewrite</b><br/><font point-size="10" color="#3E4C59">feedback lists the unsupported facts</font>>];
+  left [shape=diamond, style=filled, fillcolor="#FFFFFF", color="#323F4B", label=<<font point-size="10">Retries<br/>left?<br/>(max 2)</font>>, margin="0.02,0.02"];
+  retry [shape=box, style="rounded,filled", fillcolor="#FDECEA", color="#B42318", label=<<b>Retry</b><br/><font point-size="10" color="#3E4C59">Summary rewrites, or Planner re-plans,</font><br/><font point-size="10" color="#3E4C59">with the verifier's feedback</font>>];
+  unconf [shape=box, style="rounded,filled", fillcolor="#FDECEA", color="#B42318", label=<<b>Unconfirmed</b><br/><font point-size="10" color="#3E4C59">shown with a warning</font>>];
+  start -> inp [color="#3E4C59"];
+  inp -> ground [color="#3E4C59"];
+  ground -> g_ok [color="#3E4C59"];
+  g_ok -> abst [color="#3E4C59", label=<<font point-size="9.5" color="#52606D">yes</font>>];
+  g_ok -> rewrite [color="#3E4C59", label=<<font point-size="9.5" color="#52606D">no</font>>];
+  abst -> approved [color="#3E4C59", label=<<font point-size="9.5" color="#52606D">yes</font>>];
+  abst -> judge [color="#3E4C59", label=<<font point-size="9.5" color="#52606D">no</font>>];
+  judge -> answered [color="#3E4C59"];
+  answered -> pass [color="#3E4C59", label=<<font point-size="9.5" color="#52606D">yes</font>>];
+  answered -> unconf [color="#3E4C59", label=<<font point-size="9.5" color="#52606D">no</font>>];
+  pass -> approved [color="#3E4C59", label=<<font point-size="9.5" color="#52606D">yes</font>>];
+  pass -> target [color="#3E4C59", label=<<font point-size="9.5" color="#52606D">no</font>>];
+  target -> left [color="#3E4C59"];
+  rewrite -> left [color="#3E4C59"];
+  left -> retry [color="#3E4C59", label=<<font point-size="9.5" color="#52606D">yes</font>>];
+  left -> unconf [color="#3E4C59", label=<<font point-size="9.5" color="#52606D">no</font>>];
+}

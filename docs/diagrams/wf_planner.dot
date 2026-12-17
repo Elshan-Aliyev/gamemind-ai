@@ -1,0 +1,27 @@
+digraph "wf_planner" {
+  graph [rankdir=TB, fontname="Segoe UI", fontsize=15, labelloc=t, labeljust=l, pad=0.25,
+         nodesep=0.35, ranksep=0.32, dpi=200, bgcolor=white, forcelabels=true,
+         label=<<b>Planner agent workflow (planner.py)</b>>];
+  node [fontname="Segoe UI", fontsize=11.5, penwidth=1.4, margin="0.16,0.07"];
+  edge [fontname="Segoe UI", arrowsize=0.7, penwidth=1.2];
+  start [shape=circle, style=filled, fillcolor="#1F2933", color="#1F2933", label="", width=0.2];
+  inp [shape=box, style="rounded,filled", fillcolor="#EEF2F6", color="#616E7C", label=<<b>Receive the question</b><br/><font point-size="10" color="#3E4C59">personal data already removed by the guard</font>>];
+  ctx [shape=box, style="rounded,filled", fillcolor="#EEF2F6", color="#616E7C", label=<<b>Add context</b><br/><font point-size="10" color="#3E4C59">last 3 turns (short-term memory)</font><br/><font point-size="10" color="#3E4C59">current lessons (procedural memory)</font><br/><font point-size="10" color="#3E4C59">verifier feedback when re-planning</font>>];
+  llm [shape=box, style="rounded,filled", fillcolor="#E6F0FB", color="#2F6DB5", label=<<b>Write the plan</b><br/><font color="#2F6DB5" point-size="10"><b>gpt-oss-120b</b></font><br/><font point-size="10" color="#3E4C59">strict JSON schema</font>>];
+  ok [shape=diamond, style=filled, fillcolor="#FFFFFF", color="#323F4B", label=<<font point-size="10">Model call<br/>succeeded?</font>>, margin="0.02,0.02"];
+  fallback [shape=box, style="rounded,filled", fillcolor="#EEF2F6", color="#616E7C", label=<<b>Fallback plan</b><br/><font point-size="10" color="#3E4C59">search the question as asked</font>>];
+  plan [shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#9AA5B1", label=<<b>Plan</b><br/><font point-size="10" color="#3E4C59">standalone question, in scope?, question type,</font><br/><font point-size="10" color="#3E4C59">1-3 searches, web needed?, reason</font>>];
+  scope [shape=diamond, style=filled, fillcolor="#FFFFFF", color="#323F4B", label=<<font point-size="10">About<br/>games?</font>>, margin="0.02,0.02"];
+  oos [shape=box, style="rounded,filled", fillcolor="#FDECEA", color="#B42318", label=<<b>Out of scope</b><br/><font point-size="10" color="#3E4C59">polite message, run saved</font>>];
+  next [shape=box, style="rounded,filled", fillcolor="#E8F5EC", color="#3B8255", label=<<b>Hand over the plan</b><br/><font point-size="10" color="#3E4C59">to Recall (first try) or Research (re-plan)</font>>];
+  start -> inp [color="#3E4C59"];
+  inp -> ctx [color="#3E4C59"];
+  ctx -> llm [color="#3E4C59"];
+  llm -> ok [color="#3E4C59"];
+  ok -> plan [color="#3E4C59", label=<<font point-size="9.5" color="#52606D">yes</font>>];
+  ok -> fallback [color="#3E4C59", label=<<font point-size="9.5" color="#52606D">no</font>>];
+  fallback -> plan [color="#3E4C59"];
+  plan -> scope [color="#3E4C59"];
+  scope -> next [color="#3E4C59", label=<<font point-size="9.5" color="#52606D">yes</font>>];
+  scope -> oos [color="#3E4C59", label=<<font point-size="9.5" color="#52606D">no</font>>];
+}

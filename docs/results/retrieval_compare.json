@@ -1,0 +1,58 @@
+{
+  "games": 1000,
+  "chunks": 2851,
+  "sampled_games": 100,
+  "queries": 231,
+  "vector_only": {
+    "name": {
+      "queries": 100,
+      "hit@1": 0.93,
+      "hit@5": 1.0,
+      "mrr": 0.962
+    },
+    "description": {
+      "queries": 82,
+      "hit@1": 0.537,
+      "hit@5": 0.756,
+      "mrr": 0.624
+    },
+    "tail": {
+      "queries": 49,
+      "hit@1": 0.551,
+      "hit@5": 0.755,
+      "mrr": 0.638
+    },
+    "overall": {
+      "queries": 231,
+      "hit@1": 0.71,
+      "hit@5": 0.861,
+      "mrr": 0.773
+    }
+  },
+  "hybrid": {
+    "name": {
+      "queries": 100,
+      "hit@1": 0.91,
+      "hit@5": 1.0,
+      "mrr": 0.951
+    },
+    "description": {
+      "queries": 82,
+      "hit@1": 0.72,
+      "hit@5": 0.963,
+      "mrr": 0.822
+    },
+    "tail": {
+      "queries": 49,
+      "hit@1": 0.755,
+      "hit@5": 1.0,
+      "mrr": 0.841
+    },
+    "overall": {
+      "queries": 231,
+      "hit@1": 0.81,
+      "hit@5": 0.987,
+      "mrr": 0.882
+    }
+  }
+}

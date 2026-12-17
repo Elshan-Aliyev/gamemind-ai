@@ -1,0 +1,33 @@
+digraph "wf_reflection" {
+  graph [rankdir=TB, fontname="Segoe UI", fontsize=15, labelloc=t, labeljust=l, pad=0.25,
+         nodesep=0.35, ranksep=0.32, dpi=200, bgcolor=white, forcelabels=true,
+         label=<<b>Reflection agent workflow (reflection.py)</b>>];
+  node [fontname="Segoe UI", fontsize=11.5, penwidth=1.4, margin="0.16,0.07"];
+  edge [fontname="Segoe UI", arrowsize=0.7, penwidth=1.2];
+  start [shape=circle, style=filled, fillcolor="#1F2933", color="#1F2933", label="", width=0.2];
+  trig [shape=box, style="rounded,filled", fillcolor="#EEF2F6", color="#616E7C", label=<<b>After each saved run: is reflection due?</b><br/><font point-size="10" color="#3E4C59">first after 5 runs, then every 20 new runs</font><br/><font point-size="10" color="#3E4C59">or 14 days with new runs; also 'Run reflection now'</font><br/><font point-size="10" color="#3E4C59">and python reflection.py --if-due</font>>];
+  due [shape=diamond, style=filled, fillcolor="#FFFFFF", color="#323F4B", label=<<font point-size="10">Due and not<br/>running?</font>>, margin="0.02,0.02"];
+  skip [shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#9AA5B1", label=<<b>Do nothing</b>>];
+  read [shape=box, style="rounded,filled", fillcolor="#E8F5EC", color="#3B8255", label=<<b>Read the last 14 days of runs</b><br/><font point-size="10" color="#3E4C59">SQLite: answers, scores, traces, feedback</font>>];
+  metrics [shape=box, style="rounded,filled", fillcolor="#EEF2F6", color="#616E7C", label=<<b>Compute metrics</b><br/><font point-size="10" color="#3E4C59">approval rate, average scores, grounding failures,</font><br/><font point-size="10" color="#3E4C59">cache hits, latency, tokens, thumbs up / down,</font><br/><font point-size="10" color="#3E4C59">results per prompt version</font>>];
+  runs [shape=diamond, style=filled, fillcolor="#FFFFFF", color="#323F4B", label=<<font point-size="10">Any<br/>runs?</font>>, margin="0.02,0.02"];
+  zero [shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#9AA5B1", label=<<b>Report zeros</b><br/><font point-size="10" color="#3E4C59">no model call</font>>];
+  llm [shape=box, style="rounded,filled,dashed", fillcolor="#F0EAFA", color="#6F4BA8", label=<<b>Find common mistakes</b><br/><font color="#6F4BA8" point-size="10"><b>gpt-oss-120b</b></font><br/><font point-size="10" color="#3E4C59">up to 3 lessons, strict JSON</font>>];
+  save [shape=box, style="rounded,filled", fillcolor="#E8F5EC", color="#3B8255", label=<<b>Save the lessons</b><br/><font point-size="10" color="#3E4C59">SQLite</font>>];
+  changed [shape=diamond, style=filled, fillcolor="#FFFFFF", color="#323F4B", label=<<font point-size="10">Newest 5<br/>lessons<br/>changed?</font>>, margin="0.02,0.02"];
+  version [shape=box, style="rounded,filled", fillcolor="#E8F5EC", color="#3B8255", label=<<b>New prompt version</b><br/><font point-size="10" color="#3E4C59">Planner and Summary read it</font><br/><font point-size="10" color="#3E4C59">on every new question</font>>];
+  meta [shape=box, style="rounded,filled", fillcolor="#EEF2F6", color="#616E7C", label=<<b>Record the time and run count</b><br/><font point-size="10" color="#3E4C59">next due date is computed from it</font>>];
+  start -> trig [color="#3E4C59"];
+  trig -> due [color="#3E4C59"];
+  due -> read [color="#3E4C59", label=<<font point-size="9.5" color="#52606D">yes (background)</font>>];
+  due -> skip [color="#3E4C59", label=<<font point-size="9.5" color="#52606D">no</font>>];
+  read -> metrics [color="#3E4C59"];
+  metrics -> runs [color="#3E4C59"];
+  runs -> llm [color="#3E4C59", label=<<font point-size="9.5" color="#52606D">yes</font>>];
+  runs -> zero [color="#3E4C59", label=<<font point-size="9.5" color="#52606D">no</font>>];
+  llm -> save [color="#3E4C59"];
+  save -> changed [color="#3E4C59"];
+  changed -> version [color="#3E4C59", label=<<font point-size="9.5" color="#52606D">yes</font>>];
+  changed -> meta [color="#3E4C59", label=<<font point-size="9.5" color="#52606D">no</font>>];
+  version -> meta [color="#3E4C59"];
+}

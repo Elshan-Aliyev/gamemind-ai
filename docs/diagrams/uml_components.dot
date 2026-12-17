@@ -1,0 +1,59 @@
+digraph "uml_components" {
+  graph [rankdir=TB, fontname="Segoe UI", fontsize=15, labelloc=t, labeljust=l, pad=0.25,
+         nodesep=0.35, ranksep=0.32, dpi=200, bgcolor=white, forcelabels=true,
+         label=<<b>UML component diagram: GameMind AI v2</b>>, ranksep=0.55, nodesep=0.3];
+  node [fontname="Segoe UI", fontsize=11.5, penwidth=1.4, margin="0.16,0.07"];
+  edge [fontname="Segoe UI", arrowsize=0.7, penwidth=1.2];
+  analyst [shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#323F4B", label=<<b>Research Analyst</b><br/><font point-size="10" color="#3E4C59">«actor»</font>>];
+  ui [shape=component, style="filled", fillcolor="#FFFFFF", color="#323F4B", label=<<b>Streamlit UI</b><br/><font point-size="10" color="#3E4C59">app.py</font>>];
+  workflow [shape=component, style="filled", fillcolor="#EEF2F6", color="#616E7C", label=<<b>Workflow</b><br/><font point-size="10" color="#3E4C59">graph.py (LangGraph)</font>>];
+  guard [shape=component, style="filled", fillcolor="#EEF2F6", color="#616E7C", label=<<b>Guardrails</b><br/><font point-size="10" color="#3E4C59">guardrails.py</font>>];
+  planner [shape=component, style="filled", fillcolor="#E6F0FB", color="#2F6DB5", label=<<b>Planner</b><br/><font point-size="10" color="#3E4C59">planner.py</font>>];
+  memory [shape=component, style="filled", fillcolor="#EEF2F6", color="#616E7C", label=<<b>Memory</b><br/><font point-size="10" color="#3E4C59">memory.py</font>>];
+  research [shape=component, style="filled", fillcolor="#E6F0FB", color="#2F6DB5", label=<<b>Research</b><br/><font point-size="10" color="#3E4C59">research.py</font>>];
+  summary [shape=component, style="filled", fillcolor="#E6F0FB", color="#2F6DB5", label=<<b>Summary</b><br/><font point-size="10" color="#3E4C59">summary.py</font>>];
+  verifier [shape=component, style="filled", fillcolor="#E6F0FB", color="#2F6DB5", label=<<b>Verifier</b><br/><font point-size="10" color="#3E4C59">quality.py</font>>];
+  reflection [shape=component, style="filled", fillcolor="#F0EAFA", color="#6F4BA8", label=<<b>Reflection</b><br/><font point-size="10" color="#3E4C59">reflection.py</font>>];
+  tools [shape=component, style="filled", fillcolor="#EEF2F6", color="#616E7C", label=<<b>Retrieval tools</b><br/><font point-size="10" color="#3E4C59">tools.py</font>>];
+  llmc [shape=component, style="filled", fillcolor="#EEF2F6", color="#616E7C", label=<<b>LLM client</b><br/><font point-size="10" color="#3E4C59">llm.py (retries, trace)</font>>];
+  store [shape=component, style="filled", fillcolor="#EEF2F6", color="#616E7C", label=<<b>Run store</b><br/><font point-size="10" color="#3E4C59">db.py</font>>];
+  ingest [shape=component, style="filled", fillcolor="#EEF2F6", color="#616E7C", label=<<b>Ingest (offline)</b><br/><font point-size="10" color="#3E4C59">ingest.py</font>>];
+  chunks [shape=cylinder, style="filled", fillcolor="#E8F5EC", color="#3B8255", label=<<b>ChromaDB</b><br/><font point-size="10" color="#3E4C59">game_chunks</font>>];
+  episodes [shape=cylinder, style="filled", fillcolor="#E8F5EC", color="#3B8255", label=<<b>ChromaDB</b><br/><font point-size="10" color="#3E4C59">episodes (answer cache)</font>>];
+  sqlite [shape=cylinder, style="filled", fillcolor="#E8F5EC", color="#3B8255", label=<<b>SQLite</b><br/><font point-size="10" color="#3E4C59">runs, lessons, prompt versions,</font><br/><font point-size="10" color="#3E4C59">feedback, meta</font>>];
+  groq [shape=box, style="rounded,filled", fillcolor="#FDF1E1", color="#B8731D", label=<<b>Groq API</b><br/><font point-size="10" color="#3E4C59">«external» gpt-oss-120b, gpt-oss-20b</font>>];
+  tavily [shape=box, style="rounded,filled", fillcolor="#FDF1E1", color="#B8731D", label=<<b>Tavily API</b><br/><font point-size="10" color="#3E4C59">«external» web search</font>>];
+  rawg [shape=box, style="rounded,filled", fillcolor="#FDF1E1", color="#B8731D", label=<<b>RAWG API</b><br/><font point-size="10" color="#3E4C59">«external» game data</font>>];
+  {rank=same; guard; planner; memory; research; summary; verifier; reflection}
+  guard -> planner -> memory -> research -> summary -> verifier -> reflection [style=invis];
+  {rank=same; tools; llmc; store; ingest}
+  {rank=same; chunks; episodes; sqlite; rawg}
+  {rank=same; groq; tavily}
+  analyst -> ui [color="#3E4C59", label=<<font point-size="9.5" color="#52606D">asks questions</font>>];
+  ui -> workflow [color="#3E4C59", label=<<font point-size="9.5" color="#52606D">run_question()</font>>, style=dashed, arrowhead=vee];
+  ui -> store [color="#3E4C59", label=<<font point-size="9.5" color="#52606D">history, feedback</font>>, style=dashed, arrowhead=vee, constraint=false];
+  ui -> reflection [color="#3E4C59", label=<<font point-size="9.5" color="#52606D">dashboard</font>>, style=dashed, arrowhead=vee, constraint=false];
+  workflow -> guard [color="#3E4C59", label=<<font point-size="9.5" color="#52606D">check_input()</font>>, style=dashed, arrowhead=vee];
+  workflow -> planner [color="#3E4C59", label=<<font point-size="9.5" color="#52606D">make_plan()</font>>, style=dashed, arrowhead=vee];
+  workflow -> memory [color="#3E4C59", label=<<font point-size="9.5" color="#52606D">recall(), remember()</font>>, style=dashed, arrowhead=vee];
+  workflow -> research [color="#3E4C59", label=<<font point-size="9.5" color="#52606D">run_research()</font>>, style=dashed, arrowhead=vee];
+  workflow -> summary [color="#3E4C59", label=<<font point-size="9.5" color="#52606D">write_answer()</font>>, style=dashed, arrowhead=vee];
+  workflow -> verifier [color="#3E4C59", label=<<font point-size="9.5" color="#52606D">check_quality()</font>>, style=dashed, arrowhead=vee];
+  workflow -> reflection [color="#3E4C59", label=<<font point-size="9.5" color="#52606D">maybe_run_reflection()</font>>, style=dashed, arrowhead=vee];
+  workflow -> store [color="#3E4C59", label=<<font point-size="9.5" color="#52606D">save_run()</font>>, style=dashed, arrowhead=vee];
+  research -> tools [color="#3E4C59", label=<<font point-size="9.5" color="#52606D">hybrid_search(), search_web()</font>>, style=dashed, arrowhead=vee];
+  planner -> llmc [color="#3E4C59", style=dashed, arrowhead=vee];
+  research -> llmc [color="#3E4C59", style=dashed, arrowhead=vee];
+  summary -> llmc [color="#3E4C59", style=dashed, arrowhead=vee];
+  verifier -> llmc [color="#3E4C59", style=dashed, arrowhead=vee];
+  reflection -> llmc [color="#3E4C59", label=<<font point-size="9.5" color="#52606D">get_llm(role)</font>>, style=dashed, arrowhead=vee];
+  reflection -> store [color="#3E4C59", label=<<font point-size="9.5" color="#52606D">runs, lessons</font>>, style=dashed, arrowhead=vee];
+  memory -> episodes [color="#3E4C59", style=dashed, arrowhead=vee];
+  memory -> store [color="#3E4C59", label=<<font point-size="9.5" color="#52606D">lessons</font>>, style=dashed, arrowhead=vee];
+  tools -> chunks [color="#3E4C59", style=dashed, arrowhead=vee];
+  tools -> tavily [color="#3E4C59", style=dashed, arrowhead=vee];
+  store -> sqlite [color="#3E4C59", style=dashed, arrowhead=vee];
+  llmc -> groq [color="#3E4C59", style=dashed, arrowhead=vee];
+  ingest -> rawg [color="#3E4C59", style=dashed, arrowhead=vee];
+  ingest -> chunks [color="#3E4C59", label=<<font point-size="9.5" color="#52606D">upsert chunks</font>>, style=dashed, arrowhead=vee];
+}

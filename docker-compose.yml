@@ -1,0 +1,17 @@
+# docker compose up --build   ->  http://localhost:8501
+services:
+  gamemind:
+    build: .
+    image: gamemind-ai:latest
+    ports:
+      - "8501:8501"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ./chroma_db:/app/chroma_db   # game database (rebuild with: python ingest.py)
+      - gamemind-data:/data          # run history, traces, lessons, answer cache
+    restart: unless-stopped
+
+volumes:
+  gamemind-data:

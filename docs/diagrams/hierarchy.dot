@@ -1,0 +1,19 @@
+digraph "hierarchy" {
+  graph [rankdir=TB, fontname="Segoe UI", fontsize=15, labelloc=t, labeljust=l, pad=0.25,
+         nodesep=0.35, ranksep=0.32, dpi=200, bgcolor=white, forcelabels=true,
+         label=<<b>Hierarchy: one planner (Level 1) and four workers (Level 2)</b>>, ranksep=0.9];
+  node [fontname="Segoe UI", fontsize=11.5, penwidth=1.4, margin="0.16,0.07"];
+  edge [fontname="Segoe UI", arrowsize=0.7, penwidth=1.2];
+  planner [shape=box, style="rounded,filled", fillcolor="#E6F0FB", color="#2F6DB5", label=<<b>Planner  (Level 1)</b><br/><font color="#2F6DB5" point-size="10"><b>gpt-oss-120b</b></font><br/><font point-size="10" color="#3E4C59">understands the question and plans the work:</font><br/><font point-size="10" color="#3E4C59">standalone question, in scope?, question type,</font><br/><font point-size="10" color="#3E4C59">1-3 searches, web needed?</font>>];
+  research [shape=box, style="rounded,filled", fillcolor="#E6F0FB", color="#2F6DB5", label=<<b>Research  (Level 2)</b><br/><font color="#2F6DB5" point-size="10"><b>gpt-oss-20b</b></font><br/><font point-size="10" color="#3E4C59">gathers evidence with two tools:</font><br/><font point-size="10" color="#3E4C59">search_knowledge_base, search_web</font>>];
+  summary [shape=box, style="rounded,filled", fillcolor="#E6F0FB", color="#2F6DB5", label=<<b>Summary  (Level 2)</b><br/><font color="#2F6DB5" point-size="10"><b>gpt-oss-20b</b></font><br/><font point-size="10" color="#3E4C59">writes the answer from the evidence,</font><br/><font point-size="10" color="#3E4C59">cites every fact [S1], [S2]</font>>];
+  verifier [shape=box, style="rounded,filled", fillcolor="#E6F0FB", color="#2F6DB5", label=<<b>Verifier  (Level 2)</b><br/><font color="#2F6DB5" point-size="10"><b>code + gpt-oss-120b</b></font><br/><font point-size="10" color="#3E4C59">grounding check in code,</font><br/><font point-size="10" color="#3E4C59">then an LLM judge (3 scores)</font>>];
+  reflection [shape=box, style="rounded,filled,dashed", fillcolor="#F0EAFA", color="#6F4BA8", label=<<b>Reflection  (Level 2, background)</b><br/><font color="#6F4BA8" point-size="10"><b>gpt-oss-120b</b></font><br/><font point-size="10" color="#3E4C59">reviews past runs every 14 days</font><br/><font point-size="10" color="#3E4C59">or 20 runs; writes lessons</font>>];
+  {rank=same; research; summary; verifier; reflection}
+  planner -> research [color="#3E4C59", label=<<font point-size="9.5" color="#52606D">searches to run</font>>];
+  planner -> summary [color="#3E4C59", label=<<font point-size="9.5" color="#52606D">answer format</font>>];
+  planner -> verifier [color="#3E4C59", label=<<font point-size="9.5" color="#52606D">standalone question</font>>];
+  verifier -> planner [color="#B42318", label=<<font point-size="9.5" color="#52606D">missing evidence:<br/>plan again</font>>, style=dashed, constraint=false];
+  verifier -> summary [color="#B42318", label=<<font point-size="9.5" color="#52606D">rewrite</font>>, style=dashed, constraint=false];
+  reflection -> planner [color="#6F4BA8", label=<<font point-size="9.5" color="#52606D">lessons<br/>(prompt version)</font>>, style=dashed, constraint=false];
+}

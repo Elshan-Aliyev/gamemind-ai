@@ -1,0 +1,36 @@
+digraph "wf_research" {
+  graph [rankdir=TB, fontname="Segoe UI", fontsize=15, labelloc=t, labeljust=l, pad=0.25,
+         nodesep=0.35, ranksep=0.32, dpi=200, bgcolor=white, forcelabels=true,
+         label=<<b>Research agent workflow (research.py)</b>>];
+  node [fontname="Segoe UI", fontsize=11.5, penwidth=1.4, margin="0.16,0.07"];
+  edge [fontname="Segoe UI", arrowsize=0.7, penwidth=1.2];
+  start [shape=circle, style=filled, fillcolor="#1F2933", color="#1F2933", label="", width=0.2];
+  inp [shape=box, style="rounded,filled", fillcolor="#EEF2F6", color="#616E7C", label=<<b>Receive the plan</b><br/><font point-size="10" color="#3E4C59">1-3 searches, web needed?</font><br/><font point-size="10" color="#3E4C59">verifier feedback when re-planning</font>>];
+  llm [shape=box, style="rounded,filled", fillcolor="#E6F0FB", color="#2F6DB5", label=<<b>Choose the next tool call</b><br/><font color="#2F6DB5" point-size="10"><b>gpt-oss-20b</b></font><br/><font point-size="10" color="#3E4C59">tool loop, at most 4 rounds</font>>];
+  tool [shape=diamond, style=filled, fillcolor="#FFFFFF", color="#323F4B", label=<<font point-size="10">Which<br/>tool?</font>>, margin="0.02,0.02"];
+  kb [shape=box, style="rounded,filled", fillcolor="#E8F5EC", color="#3B8255", label=<<b>search_knowledge_base</b><br/><font point-size="10" color="#3E4C59">vector + BM25 search fused with RRF</font><br/><font point-size="10" color="#3E4C59">confident if best distance &lt;= 0.915</font>>];
+  web_ok [shape=diamond, style=filled, fillcolor="#FFFFFF", color="#323F4B", label=<<font point-size="10">Web<br/>allowed?</font>>, margin="0.02,0.02"];
+  web [shape=box, style="rounded,filled", fillcolor="#FDF1E1", color="#B8731D", label=<<b>search_web (Tavily)</b><br/><font point-size="10" color="#3E4C59">only if planned or the knowledge</font><br/><font point-size="10" color="#3E4C59">base was not confident; max 2 calls</font>>];
+  back [shape=box, style="rounded,filled", fillcolor="#EEF2F6", color="#616E7C", label=<<b>Return the result to the model</b>>];
+  refuse [shape=box, style="rounded,filled", fillcolor="#EEF2F6", color="#616E7C", label=<<b>Refuse the call</b><br/><font point-size="10" color="#3E4C59">tell the model the</font><br/><font point-size="10" color="#3E4C59">knowledge base is confident</font>>];
+  searched [shape=diamond, style=filled, fillcolor="#FFFFFF", color="#323F4B", label=<<font point-size="10">Did the model<br/>search?</font>>, margin="0.02,0.02"];
+  direct [shape=box, style="rounded,filled", fillcolor="#EEF2F6", color="#616E7C", label=<<b>Run the planned searches directly</b><br/><font point-size="10" color="#3E4C59">fallback when the model fails or never searches</font>>];
+  collect [shape=box, style="rounded,filled", fillcolor="#EEF2F6", color="#616E7C", label=<<b>Collect sources</b><br/><font point-size="10" color="#3E4C59">round-robin over searches, unique URLs,</font><br/><font point-size="10" color="#3E4C59">at most 6 sources, 1,500 characters each</font>>];
+  out [shape=box, style="rounded,filled", fillcolor="#E8F5EC", color="#3B8255", label=<<b>Sources and notes to Summary</b>>];
+  start -> inp [color="#3E4C59"];
+  inp -> llm [color="#3E4C59"];
+  llm -> tool [color="#3E4C59"];
+  tool -> kb [color="#3E4C59", label=<<font point-size="9.5" color="#52606D">knowledge base</font>>];
+  tool -> web_ok [color="#3E4C59", label=<<font point-size="9.5" color="#52606D">web</font>>];
+  web_ok -> web [color="#3E4C59", label=<<font point-size="9.5" color="#52606D">yes</font>>];
+  web_ok -> refuse [color="#3E4C59", label=<<font point-size="9.5" color="#52606D">no</font>>];
+  kb -> back [color="#3E4C59"];
+  web -> back [color="#3E4C59"];
+  refuse -> back [color="#3E4C59"];
+  llm -> back [color="#3E4C59", label=<<font point-size="9.5" color="#52606D">next round</font>>, dir=back, tailport=w, headport=w];
+  tool -> searched [color="#3E4C59", label=<<font point-size="9.5" color="#52606D">done</font>>];
+  searched -> collect [color="#3E4C59", label=<<font point-size="9.5" color="#52606D">yes</font>>];
+  searched -> direct [color="#3E4C59", label=<<font point-size="9.5" color="#52606D">no</font>>];
+  direct -> collect [color="#3E4C59"];
+  collect -> out [color="#3E4C59"];
+}

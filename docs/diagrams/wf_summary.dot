@@ -1,0 +1,23 @@
+digraph "wf_summary" {
+  graph [rankdir=TB, fontname="Segoe UI", fontsize=15, labelloc=t, labeljust=l, pad=0.25,
+         nodesep=0.35, ranksep=0.32, dpi=200, bgcolor=white, forcelabels=true,
+         label=<<b>Summary agent workflow (summary.py)</b>>];
+  node [fontname="Segoe UI", fontsize=11.5, penwidth=1.4, margin="0.16,0.07"];
+  edge [fontname="Segoe UI", arrowsize=0.7, penwidth=1.2];
+  start [shape=circle, style=filled, fillcolor="#1F2933", color="#1F2933", label="", width=0.2];
+  inp [shape=box, style="rounded,filled", fillcolor="#EEF2F6", color="#616E7C", label=<<b>Receive the evidence</b><br/><font point-size="10" color="#3E4C59">standalone question, sources, question type,</font><br/><font point-size="10" color="#3E4C59">lessons, verifier feedback when rewriting</font>>];
+  any [shape=diamond, style=filled, fillcolor="#FFFFFF", color="#323F4B", label=<<font point-size="10">Any<br/>sources?</font>>, margin="0.02,0.02"];
+  abstain [shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#9AA5B1", label=<<b>Abstain</b><br/><font point-size="10" color="#3E4C59">"The GameMind database does not contain ..."</font><br/><font point-size="10" color="#3E4C59">no model call</font>>];
+  fmt [shape=box, style="rounded,filled", fillcolor="#EEF2F6", color="#616E7C", label=<<b>Pick the answer format</b><br/><font point-size="10" color="#3E4C59">fact, compare (table), recommendation,</font><br/><font point-size="10" color="#3E4C59">news, other</font>>];
+  llm [shape=box, style="rounded,filled", fillcolor="#E6F0FB", color="#2F6DB5", label=<<b>Write the answer</b><br/><font color="#2F6DB5" point-size="10"><b>gpt-oss-20b</b></font><br/><font point-size="10" color="#3E4C59">sources only; cite every fact as [S1], [S2]</font>>];
+  norm [shape=box, style="rounded,filled", fillcolor="#EEF2F6", color="#616E7C", label=<<b>Clean the text</b><br/><font point-size="10" color="#3E4C59">plain hyphens, spaces and brackets</font>>];
+  out [shape=box, style="rounded,filled", fillcolor="#E8F5EC", color="#3B8255", label=<<b>Answer to Verifier</b>>];
+  start -> inp [color="#3E4C59"];
+  inp -> any [color="#3E4C59"];
+  any -> fmt [color="#3E4C59", label=<<font point-size="9.5" color="#52606D">yes</font>>];
+  any -> abstain [color="#3E4C59", label=<<font point-size="9.5" color="#52606D">no</font>>];
+  fmt -> llm [color="#3E4C59"];
+  llm -> norm [color="#3E4C59"];
+  norm -> out [color="#3E4C59"];
+  abstain -> out [color="#3E4C59"];
+}
