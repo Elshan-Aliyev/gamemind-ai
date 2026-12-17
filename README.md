@@ -65,7 +65,7 @@ python -m streamlit run app.py
 ```
 
 **Game database.** `chroma_db/` is not stored in Git. Either download `chroma_db.zip` from the
-[v2.0 release](../../releases/tag/v2.0) and unzip it in the project folder (no RAWG key needed),
+[v2.0 release](https://github.com/Elshan-Aliyev/gamemind-ai/releases/tag/v2.0) and unzip it in the project folder (no RAWG key needed),
 or build it with `python ingest.py` (about 30 minutes).
 
 `.env` keys: `GROQ_API_KEY` (required), `RAWG_API_KEY` (only to build or refresh the database),
