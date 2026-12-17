@@ -136,8 +136,12 @@ def maybe_step(recorder: TraceRecorder | None, step: str, agent: str = "", model
             yield event
 
 
+_SECRETS = re.compile(r"\b(?:org_[A-Za-z0-9]+|gsk_[A-Za-z0-9]+|tvly-[A-Za-z0-9-]+|sk-[A-Za-z0-9_-]{16,})")
+
+
 def error_text(error: Exception) -> str:
-    return f"{type(error).__name__}: {str(error)[:200]}"
+    """Short error description for logs and the trace, without account ids or API keys."""
+    return f"{type(error).__name__}: {_SECRETS.sub('[redacted]', str(error))[:200]}"
 
 
 def tracked_invoke(event: dict, fn: Callable[[], T], **retry_kwargs: Any) -> T:
